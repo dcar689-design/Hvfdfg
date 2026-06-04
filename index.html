@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<title>Fusion Server — Quantum Trading Technology</title>
+
+<!-- Fonts for Fusion Server -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+<!-- Fonts for Maintenance Mode -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Lottie Player for Hack Animations -->
+<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js" type="module"></script>
+
+<style>
+/* ── THEME CSS VARIABLES ── */
+:root {
+    --primary: #22d3ee;
+    --primary-2: #0ea5e9;
+    --primary-border: #67e8f9;
+    --rgb-primary: 34, 211, 238;
+}
+
+[data-theme="nexora-red"] { --primary: #ff2e4d; --primary-2: #c8112d; --primary-border: #ffd2d8; --rgb-primary: 255, 46, 77; }
+[data-theme="blue-cyber"] { --primary: #1d6cf3; --primary-2: #0a4ec5; --primary-border: #cfe0ff; --rgb-primary: 29, 108, 243; }
+[data-theme="purple-galaxy"] { --primary: #a855f7; --primary-2: #7c3aed; --primary-border: #e2d0ff; --rgb-primary: 168, 85, 247; }
+[data-theme="green-matrix"] { --primary: #10b981; --primary-2: #047857; --primary-border: #bbf0d9; --rgb-primary: 16, 185, 129; }
+[data-theme="gold-elite"] { --primary: #d4a017; --primary-2: #a47b04; --primary-border: #f5e3a3; --rgb-primary: 212, 160, 23; }
+[data-theme="orange-fire"] { --primary: #ff7733; --primary-2: #e85a14; --primary-border: #ffd5b8; --rgb-primary: 255, 119, 51; }
+[data-theme="pink-neon"] { --primary: #f062c0; --primary-2: #c63a99; --primary-border: #ffd0ed; --rgb-primary: 240, 98, 192; }
+[data-theme="cyan-glass"] { --primary: #06b6d4; --primary-2: #0e7490; --primary-border: #a5f3fc; --rgb-primary: 6, 182, 212; }
+[data-theme="emerald"] { --primary: #1faa7e; --primary-2: #0f7a5a; --primary-border: #b5e8d3; --rgb-primary: 31, 170, 126; }
+[data-theme="crimson"] { --primary: #b53349; --primary-2: #7a1f30; --primary-border: #f1c4cf; --rgb-primary: 181, 51, 73; }
+[data-theme="indigo"] { --primary: #6366f1; --primary-2: #4338ca; --primary-border: #c7d2fe; --rgb-primary: 99, 102, 241; }
+[data-theme="rose-gold"] { --primary: #e11d48; --primary-2: #9f1239; --primary-border: #fecdd3; --rgb-primary: 225, 29, 72; }
+[data-theme="teal-ocean"] { --primary: #14b8a6; --primary-2: #0f766e; --primary-border: #99f6e4; --rgb-primary: 20, 184, 166; }
+[data-theme="lime-sport"] { --primary: #84cc16; --primary-2: #4d7c0f; --primary-border: #d9f99d; --rgb-primary: 132, 204, 22; }
+[data-theme="violet-deep"] { --primary: #8b5cf6; --primary-2: #5b21b6; --primary-border: #ddd6fe; --rgb-primary: 139, 92, 246; }
+[data-theme="amber-sun"] { --primary: #f59e0b; --primary-2: #b45309; --primary-border: #fde68a; --rgb-primary: 245, 158, 11; }
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100dvh;background:#060d1a;color:#f0f4ff;overflow:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body { font-family:'Inter',sans-serif; } /* Default font */
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;width:100%;height:100dvh;overflow-y:auto;overflow-x:hidden;position:relative;flex-direction:column; -webkit-overflow-scrolling: touch; scroll-behavior: smooth;}
+.page.active{display:flex}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:rgba(var(--rgb-primary),.2);border-radius:3px}
+
+/* ── KEYFRAMES ── */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideInRight{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes scanAnim { 0%{top:0;} 100%{top:100%;} }
+@keyframes popIn { from{transform:scale(0);} to{transform:scale(1);} }
+
+/* ── LANDING PAGE ── */
+#pg-landing{background:#060d1a;justify-content:space-between}
+#landing-bg{position:fixed;inset:0;z-index:0;background:url('https://iili.io/BbhR3Nf.png') center/cover no-repeat}
+#landing-overlay{position:fixed;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(6,13,26,.6) 0%,rgba(6,13,26,.4) 40%,rgba(6,13,26,.9) 100%)}
+#landing-inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 24px 40px;min-height:100dvh}
+.sys-badge{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--primary-border);transition:opacity .8s ease;opacity:0}
+.sys-badge.show{opacity:1}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);animation:pulse 2s infinite;box-shadow:0 0 8px rgba(var(--rgb-primary),.8)}
+.logo-circle{border-radius:50%;overflow:hidden;background:#0d1a2e;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.logo-circle img{width:100%;height:100%;object-fit:cover}
+.landing-top{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:30px;transition:opacity .8s ease,transform .8s ease;opacity:0;transform:translateY(-20px)}
+.landing-top.show{opacity:1;transform:translateY(0)}
+.landing-logo{width:80px;height:80px;border:2px solid rgba(var(--rgb-primary),.6);box-shadow:0 0 30px rgba(var(--rgb-primary),.5)}
+.landing-title{font-size:30px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#fff;text-align:center}
+.landing-divider{height:1px;width:128px;margin:8px auto;background:linear-gradient(90deg,transparent,var(--primary),transparent)}
+.landing-sub{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--primary-border);text-align:center}
+.landing-mid{width:100%;max-width:380px;transition:opacity 1s ease .3s;opacity:0}
+.landing-mid.show{opacity:1}
+.chart-card-landing{position:relative;background:rgba(10,22,40,.7);backdrop-filter:blur(8px);border-radius:18px;border:1px solid rgba(var(--rgb-primary),.2);box-shadow:0 0 40px rgba(var(--rgb-primary),.1);overflow:hidden}
+.chart-card-landing::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(var(--rgb-primary),.05),transparent);pointer-events:none;z-index:1}
+.chart-canvas-wrap{height:176px;width:100%;position:relative}
+.chart-canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chart-stats{display:flex;align-items:center;justify-content:center;gap:0;padding:12px 0;border-top:1px solid rgba(var(--rgb-primary),.1)}
+.stat-item{flex:1;text-align:center}
+.stat-divider{width:1px;height:32px;background:rgba(var(--rgb-primary),.2);flex-shrink:0}
+.stat-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#64748b;margin-bottom:4px}
+.stat-value{font-size:14px;font-weight:700;color:var(--primary);letter-spacing:.05em}
+.tagline{font-size:12px;color:#64748b;font-style:italic;letter-spacing:.04em;text-align:center;margin-top:16px}
+.landing-bottom{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:380px;transition:opacity .8s ease .5s,transform .8s ease .5s;opacity:0;transform:translateY(20px)}
+.landing-bottom.show{opacity:1;transform:translateY(0)}
+.btn-start{width:100%;padding:16px 20px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#060d1a;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 50%,var(--primary-2) 100%);box-shadow:0 0 30px rgba(var(--rgb-primary),.5),0 4px 15px rgba(var(--rgb-primary),.3);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.btn-start:hover{transform:translateY(-1px);box-shadow:0 0 40px rgba(var(--rgb-primary),.65)}
+.btn-start::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);opacity:0;transition:opacity .3s}
+.btn-start:hover::after{opacity:1}
+.btn-start span{position:relative;z-index:1}
+.landing-copy{font-size:10px;color:#475569;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+
+/* ── LOGIN PAGE ── */
+#pg-login{background:#060d1a}
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(var(--rgb-primary),.04) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--rgb-primary),.04) 1px,transparent 1px);background-size:40px 40px}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px)}
+.orb-tl{width:380px;height:380px;background:rgba(var(--rgb-primary),.05);top:-130px;left:-130px}
+.orb-br{width:380px;height:380px;background:rgba(99,102,241,.05);bottom:-130px;right:-130px}
+.orb-mid{width:600px;height:600px;background:rgba(30,41,59,.3);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(90px)}
+.vlines{position:fixed;inset:0;z-index:0;pointer-events:none}
+.vline{position:absolute;top:0;height:100%;width:1px;background:rgba(var(--rgb-primary),.07)}
+.hline{position:absolute;left:0;width:100%;height:1px;background:rgba(var(--rgb-primary),.06)}
+#login-topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:flex-end;padding:16px}
+.menu-btn{width:40px;height:40px;border-radius:10px;background:rgba(13,26,46,.8);border:1px solid rgba(var(--rgb-primary),.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;backdrop-filter:blur(4px)}
+.menu-bar{height:2px;background:var(--primary-border);border-radius:2px;transition:width .2s}
+.menu-bar:nth-child(1){width:20px}
+.menu-bar:nth-child(2){width:14px}
+.menu-bar:nth-child(3){width:20px}
+#login-content{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 24px 24px;transition:opacity .6s ease,transform .6s ease;opacity:0;transform:translateY(20px);overflow-y:auto}
+#login-content.show{opacity:1;transform:translateY(0)}
+.login-header{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:32px}
+.login-logo{width:64px;height:64px;border:2px solid rgba(var(--rgb-primary),.7);box-shadow:0 0 0 4px rgba(var(--rgb-primary),.1),0 0 30px rgba(var(--rgb-primary),.4)}
+.login-title{font-size:24px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#fff;text-align:center}
+.login-divider{height:1px;width:112px;margin:6px auto;background:linear-gradient(90deg,transparent,var(--primary),transparent)}
+.version-tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);padding:3px 10px;border-radius:6px;background:rgba(var(--rgb-primary),.08);border:1px solid rgba(var(--rgb-primary),.2)}
+.license-badge{padding:5px 14px;border-radius:99px;border:1px solid rgba(var(--rgb-primary),.3);background:rgba(var(--rgb-primary),.05);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--primary-border)}
+.login-form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px}
+.field-group{display:flex;flex-direction:column;gap:8px}
+.field-label{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#cbd5e1}
+.field-label svg{color:var(--primary);flex-shrink:0}
+.input-wrap{position:relative}
+.input-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+.field-input{width:100%;padding:14px 16px 14px 42px;border-radius:12px;border:1px solid rgba(71,85,105,.5);background:rgba(10,22,40,.8);backdrop-filter:blur(4px);font-family:monospace;font-size:13px;color:#fff;letter-spacing:.1em;text-transform:uppercase;outline:none;transition:border-color .3s,box-shadow .3s}
+.field-input::placeholder{color:rgba(71,85,105,.7);font-size:11px;letter-spacing:.18em;font-family:'Inter',sans-serif;text-transform:uppercase}
+.field-input:focus{border-color:rgba(var(--rgb-primary),.6);box-shadow:0 0 15px rgba(var(--rgb-primary),.2)}
+.device-display{width:100%;padding:14px 16px 14px 42px;border-radius:12px;border:1px solid rgba(71,85,105,.35);background:rgba(10,22,40,.6);font-family:monospace;font-size:13px;color:var(--primary);letter-spacing:.12em;cursor:default;user-select:all}
+.error-box{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.25);display:none}
+.error-box.show{display:flex}
+.error-msg{font-size:12px;color:#fda4af;line-height:1.6}
+.btn-row{display:flex;gap:10px;margin-top:4px}
+.btn-login{flex:1;padding:14px 16px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#060d1a;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%);box-shadow:0 0 20px rgba(var(--rgb-primary),.4);display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;transition:transform .15s}
+.btn-login:hover{transform:translateY(-1px)}
+.btn-reset{padding:14px 16px;border-radius:12px;border:1px solid rgba(71,85,105,.4);background:rgba(13,26,46,.8);cursor:pointer;color:#94a3b8;display:flex;align-items:center;justify-content:center;transition:all .2s;backdrop-filter:blur(4px)}
+.info-card{width:100%;max-width:360px;margin-top:6px;border-radius:12px;border:1px solid rgba(var(--rgb-primary),.2);background:rgba(10,22,40,.5);backdrop-filter:blur(4px);padding:14px}
+.info-card-head{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:10px}
+.info-card-text{font-size:12px;color:#64748b;line-height:1.6}
+.info-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid rgba(var(--rgb-primary),.1)}
+.device-ready{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--primary-border)}
+.device-ready-dot{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:pulse 2s infinite}
+.device-id-small{font-family:monospace;font-size:9px;color:#475569}
+.login-copy{font-size:9px;color:rgba(71,85,105,.5);letter-spacing:.15em;text-transform:uppercase;margin-top:20px;text-align:center}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(6,26,10,.4);border-top-color:#060d1a;animation:spin .7s linear infinite}
+
+/* ── DASHBOARD PAGE ── */
+#pg-dashboard{background:#060d1a;flex-direction:column;overflow:hidden; height:100dvh;}
+#dash-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(var(--rgb-primary),.1);background:rgba(8,15,29,.8);backdrop-filter:blur(8px);flex-shrink:0;position:relative;z-index:10}
+.dash-logo-wrap{width:32px;height:32px;border-radius:50%;border:1px solid rgba(var(--rgb-primary),.5);box-shadow:0 0 12px rgba(var(--rgb-primary),.3);overflow:hidden;background:#0d1a2e;flex-shrink:0}
+.dash-logo-wrap img{width:100%;height:100%;object-fit:cover}
+.dash-header-left{display:flex;align-items:center;gap:12px}
+.dash-brand{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.dash-status{display:flex;align-items:center;gap:5px;margin-top:2px}
+.dash-status-dot{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:pulse 2s infinite}
+.dash-status-text{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+.dash-menu-btn{width:36px;height:36px;border-radius:10px;background:rgba(13,26,46,.8);border:1px solid rgba(var(--rgb-primary),.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.dash-bar{height:2px;background:var(--primary-border);border-radius:2px}
+.dash-bar:nth-child(1){width:16px}
+.dash-bar:nth-child(2){width:12px}
+.dash-bar:nth-child(3){width:16px}
+
+#dash-nav{display:flex;align-items:center;gap:4px;padding:8px 12px;background:rgba(8,15,29,.6);border-bottom:1px solid rgba(var(--rgb-primary),.06);overflow-x:auto;flex-shrink:0;scrollbar-width:none}
+#dash-nav::-webkit-scrollbar{display:none}
+.nav-tab{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;border:1px solid transparent;color:#475569;background:transparent;transition:all .2s}
+.nav-tab:hover{color:#94a3b8;background:rgba(255,255,255,.02)}
+.nav-tab.active{color:var(--primary-border);background:rgba(var(--rgb-primary),.1);border-color:rgba(var(--rgb-primary),.25);box-shadow:0 0 12px rgba(var(--rgb-primary),.12)}
+
+#dash-main{flex:1;overflow-y:auto;padding:16px 16px 40px 16px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;}
+#dash-main::-webkit-scrollbar{width:3px}
+#dash-main::-webkit-scrollbar-thumb{background:rgba(var(--rgb-primary),.2);border-radius:3px}
+
+.tab-panel{display:none;flex-direction:column;gap:14px}
+.tab-panel.active{display:flex}
+
+.game-card-f {background: rgba(10,22,40,.8);border-radius: 14px;border: 1px solid rgba(var(--rgb-primary),.2);padding: 16px;display: flex;flex-direction: column;gap: 12px;backdrop-filter: blur(4px);box-shadow: 0 0 20px rgba(var(--rgb-primary),.05);transition: transform 0.2s, border-color 0.2s; will-change: transform; transform: translateZ(0);}
+.game-card-f:active { transform: scale(0.98); border-color: var(--primary); }
+.g-top-f { display: flex; align-items: center; gap: 14px; }
+.g-icon-f { width: 55px; height: 55px; border-radius: 12px; border: 1px solid rgba(var(--rgb-primary),.4); overflow: hidden; flex-shrink: 0; background: #0d1a2e; }
+.g-icon-f img { width: 100%; height: 100%; object-fit: cover; }
+.g-texts-f { flex: 1; }
+.g-title-f { font-size: 18px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.2; }
+.g-tag-f { font-size: 10px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; margin-top: 2px; }
+.g-modes-f { display: flex; gap: 10px; margin-top: 4px; }
+.btn-mode-f {flex: 1; padding: 12px; border-radius: 10px; font-size: 12px; font-weight: 900; letter-spacing: 0.1em; color: #060d1a; background: linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%); border: none; cursor: pointer; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px;box-shadow: 0 4px 15px rgba(var(--rgb-primary),.3); transition: transform 0.15s;}
+.btn-mode-f:active { transform: translateY(2px); }
+
+.section-card{background:rgba(10,22,40,.8);border-radius:14px;border:1px solid rgba(var(--rgb-primary),.12);padding:16px;backdrop-filter:blur(4px)}
+.section-title{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+.section-title svg{color:var(--primary)}
+.signal-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:rgba(13,26,46,.5);border:1px solid rgba(71,85,105,.2);margin-bottom:8px}
+.signal-row:last-child{margin-bottom:0}
+.signal-left{display:flex;align-items:center;gap:10px}
+.signal-pair{font-size:12px;font-weight:800;color:#fff}
+.signal-pair-sub{font-size:10px;color:#94a3b8;margin-top:2px; letter-spacing: 0.05em;}
+.signal-right{display:flex;align-items:center;gap:8px}
+
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.a-card{background:rgba(10,22,40,.8);border-radius:14px;border:1px solid rgba(var(--rgb-primary),.12);padding:16px; text-align: center;}
+.a-val{font-size:24px;font-weight:900;color:var(--primary); text-shadow: 0 0 10px rgba(var(--rgb-primary),0.4);}
+.a-label{font-size:10px;color:#94a3b8;margin-top:4px; text-transform: uppercase; letter-spacing: 0.1em;}
+
+.settings-row{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid rgba(var(--rgb-primary),.06)}
+.settings-row:last-child{border-bottom:none}
+.settings-icon{color:var(--primary);flex-shrink:0;margin-top:2px}
+.settings-label{font-size:9px;color:#475569;text-transform:uppercase;letter-spacing:.1em}
+.settings-val{font-family:monospace;font-size:12px;color:#fff;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+.logout-row-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:12px;cursor:pointer;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fca5a5;background:transparent;border:1px solid rgba(244,63,94,.25);transition:all .2s; margin-top: 10px;}
+
+/* Theme Switcher Styles inside Settings/Sidebar */
+.theme-grid{margin-top:10px; background:rgba(10,22,40,.6); border-radius:12px; padding:12px; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; border:1px solid rgba(71,85,105,.25);}
+.theme-swatch{position:relative;cursor:pointer;border-radius:10px;overflow:hidden;aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;padding:4px;text-align:center;transition:transform .2s;border:2px solid transparent;}
+.theme-swatch:active{transform:scale(.94);}
+.theme-swatch.selected{border-color:var(--primary);box-shadow:0 0 0 2px rgba(var(--rgb-primary), 0.4);}
+.theme-swatch .swatch-name{font-size:7.5px;font-weight:800;letter-spacing:.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.7);line-height:1.1;}
+.theme-swatch .check{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:#fff;display:none;align-items:center;justify-content:center;color:var(--primary);}
+.theme-swatch.selected .check{display:flex;}
+.theme-swatch .check svg{width:8px;height:8px;}
+
+/* ── GAME IFRAME & INJECTOR SYSTEM ── */
+#game-view { display:none; flex:1; position:relative; z-index:2; background:#fff; height:100dvh;}
+#game-iframe { width:100%; height:100%; border:none; display:block; }
+
+#floating-logo { position:fixed; width:60px; height:60px; left:20px; top:150px; z-index:2500; display:none; cursor:pointer; touch-action:none; }
+#floating-logo img { width:100%; height:100%; border-radius:50%; border:2px solid var(--primary); box-shadow:0 0 20px rgba(var(--rgb-primary),0.6); animation:slowSpin 4s linear infinite; }
+
+#injector { position:fixed; top:120px; left:50%; width:280px; background:rgba(8,15,29,0.95); backdrop-filter:blur(15px); border-radius:24px; z-index:3000; padding:18px; text-align:center; border:2px solid rgba(var(--rgb-primary),.5); box-shadow:0 20px 50px rgba(var(--rgb-primary),.2); transform:translate(-50%,-20px) scale(0.5); opacity:0; pointer-events:none; transition:opacity 0.4s ease, transform 0.6s cubic-bezier(0.68,-0.6,0.32,1.6); touch-action:none; }
+#injector.active { transform:translate(-50%,0) scale(1); opacity:1; pointer-events:auto; }
+#injector.dragging { transition:none !important; }
+.scanning-line { position:absolute; width:100%; height:2px; background:var(--primary); top:0; left:0; opacity:0; z-index:20; box-shadow:0 0 15px var(--primary); border-radius: 5px; }
+.scanning-active { animation:scanAnim 1.5s linear infinite; opacity:1; }
+
+.inj-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.inj-title { font-weight:900; color:var(--primary); font-size:12px; letter-spacing:0.1em; }
+.inj-logo { width:35px; height:35px; border-radius:50%; border:2px solid var(--primary); overflow:hidden; }
+.inj-logo img { width:100%; height:100%; object-fit:cover; }
+.inj-period { background:rgba(var(--rgb-primary),.15); color:#fff; padding:10px; border-radius:12px; font-weight:900; font-size:12px; border: 1px solid rgba(var(--rgb-primary),.3); letter-spacing: 0.1em;}
+.pred-display { background:rgba(10,22,40,0.8); border-radius:20px; padding:12px; margin:12px 0; border:1px solid rgba(var(--rgb-primary),.2); display:flex; align-items:center; justify-content:center; height:110px; flex-direction:column; overflow:hidden;}
+#prediction-text img { max-width:100%; max-height:90px; object-fit:contain; animation:popIn 0.5s cubic-bezier(0.68,-0.6,0.32,1.6); }
+
+.inj-btns { display:flex; gap:10px; }
+.inj-btn-exit { flex:1; background:transparent; color:#fca5a5; border:1px solid rgba(244,63,94,.4); border-radius:10px; padding:12px; font-size:11px; font-weight:800; cursor:pointer; }
+.inj-btn-hide { flex:1; background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%); color:#060d1a; border:none; border-radius:10px; padding:12px; font-size:11px; font-weight:900; cursor:pointer; }
+
+/* ── SIDEBAR ── */
+.sb-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none}
+.sb-overlay.open{display:block}
+.sidebar{position:fixed;top:0;right:0;bottom:0;z-index:101;width:288px;background:#080f1d;border-left:1px solid rgba(var(--rgb-primary),.2);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);box-shadow:-20px 0 60px rgba(var(--rgb-primary),.08)}
+.sidebar.open{transform:translateX(0)}
+.sb-head{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid rgba(var(--rgb-primary),.1)}
+.sb-brand{font-size:13px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.sb-brand-sub{font-size:10px;color:#475569;margin-top:2px;letter-spacing:.08em}
+.sb-close{width:32px;height:32px;border-radius:8px;background:#0d1a2e;border:1px solid rgba(71,85,105,.4);color:#94a3b8;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s}
+.sb-body{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:20px}
+.sb-section-title{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:10px}
+.sb-section-bar{width:3px;height:16px;background:var(--primary);border-radius:4px}
+.sb-info-box{background:rgba(10,22,40,.6);border:1px solid rgba(71,85,105,.25);border-radius:12px;padding:12px}
+.sb-info-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0}
+.sb-info-icon{color:var(--primary);flex-shrink:0;margin-top:2px}
+.sb-info-label{font-size:9px;color:#475569;text-transform:uppercase;letter-spacing:.1em}
+.sb-info-val{font-family:monospace;font-size:11px;color:var(--primary-border);margin-top:2px;}
+.sb-nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;cursor:pointer;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;background:transparent;border:1px solid transparent;}
+.sb-nav-btn.active{color:var(--primary-border);background:rgba(var(--rgb-primary),.08);border-color:rgba(var(--rgb-primary),.25)}
+.sb-foot{padding:14px 20px;border-top:1px solid rgba(var(--rgb-primary),.1)}
+.sb-logout-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:10px;cursor:pointer;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fca5a5;background:transparent;border:1px solid rgba(244,63,94,.25);}
+
+/* ========================================================
+   ── TIME SELECTOR MODAL (NEW) ──
+   ======================================================== */
+.time-overlay { position:fixed; inset:0; z-index:4000; background:rgba(0,0,0,.7); backdrop-filter:blur(6px); display:none; justify-content:center; align-items:center; padding:20px; }
+.time-overlay.open { display:flex; animation:fadeIn 0.3s ease; }
+.time-modal { width:100%; max-width:320px; background:rgba(10,22,40,0.9); border:1px solid rgba(var(--rgb-primary),.4); border-radius:20px; padding:24px; text-align:center; box-shadow:0 0 40px rgba(var(--rgb-primary),.15); transform:scale(0.9); opacity:0; transition:all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.time-overlay.open .time-modal { transform:scale(1); opacity:1; }
+.tm-icon { width:50px; height:50px; border-radius:50%; background:rgba(var(--rgb-primary),.1); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; border:1px solid rgba(var(--rgb-primary),.3); color:var(--primary); }
+.tm-title { font-size:16px; font-weight:900; letter-spacing:0.15em; text-transform:uppercase; color:#fff; margin-bottom:6px; }
+.tm-sub { font-size:11px; color:#94a3b8; line-height:1.5; margin-bottom:24px; }
+.tm-btns { display:flex; flex-direction:column; gap:12px; }
+.tm-btn { width:100%; padding:14px; border-radius:12px; border:none; cursor:pointer; font-family:'Inter',sans-serif; font-size:12px; font-weight:900; letter-spacing:0.1em; text-transform:uppercase; color:#060d1a; background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%); box-shadow:0 4px 15px rgba(var(--rgb-primary),.3); transition:transform 0.15s; }
+.tm-btn:active { transform:translateY(2px); }
+.tm-btn.outline { background:transparent; color:var(--primary); border:1px solid rgba(var(--rgb-primary),.4); box-shadow:none; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+/* ========================================================
+   ── MAINTENANCE MODE STYLES (FROM RDX) ──
+   ======================================================== */
+#pg-maintenance {
+  background: #030712;
+  font-family: 'Rajdhani', sans-serif;
+  align-items: center; justify-content: center;
+  position: relative;
+}
+#pg-maintenance::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 20% 40%, rgba(0,245,255,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+.maint-glow {
+  position: relative; width: 100%; max-width: 680px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(0,245,255,0.2);
+  border-radius: 32px;
+  padding: 40px 30px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 40px rgba(0,245,255,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+  animation: cardPulse 2s infinite alternate;
+  text-align: center; color: #fff;
+}
+@keyframes cardPulse { 0% { box-shadow: 0 0 20px rgba(0,245,255,0.05); border-color: rgba(0,245,255,0.15); } 100% { box-shadow: 0 0 40px rgba(0,245,255,0.25); border-color: rgba(0,245,255,0.35); } }
+.maint-gear {
+  display: inline-block; margin-bottom: 20px;
+  animation: gearSpinSlow 3s linear infinite;
+}
+@keyframes gearSpinSlow { to { transform: rotate(360deg); } }
+.maint-glow h1 {
+  font-family: 'Orbitron', sans-serif; font-size: clamp(28px,6vw,44px); font-weight: 900;
+  background: linear-gradient(135deg, #00f5ff, #7b2fff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  margin-bottom: 15px; letter-spacing: -1px;
+}
+.maint-glow p { font-size: 16px; font-weight: 500; color: #94a3b8; margin-top: 10px; line-height: 1.5; max-width: 90%; margin-left: auto; margin-right: auto; }
+.maint-progress { background: rgba(0,245,255,0.1); border-radius: 40px; height: 6px; width: 80%; margin: 20px auto; position: relative; overflow: hidden; }
+.maint-progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #00f5ff, #7b2fff); border-radius: 40px; animation: progressFill 5s ease-out forwards; box-shadow: 0 0 8px #00f5ff; }
+@keyframes progressFill { 0% { width: 0%; } 100% { width: 76%; } }
+.maint-social a { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); padding: 10px 24px; border-radius: 40px; margin-top: 25px; text-decoration: none; color: #00f5ff; font-weight: 700; border: 1px solid rgba(0,245,255,0.3); transition: all 0.3s; }
+.maint-social a:hover { background: rgba(0,245,255,0.1); transform: translateY(-2px); }
+.maint-footer { margin-top: 35px; font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<!-- Firebase & System Control -->
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getDatabase,ref,get,update,onValue}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const cfg={apiKey:"AIzaSyDk0xj75FG5tD5JZUFlp-O2ryFW25012jw",authDomain:"ramdom-f7fbc.firebaseapp.com",databaseURL:"https://ramdom-f7fbc-default-rtdb.firebaseio.com",projectId:"ramdom-f7fbc",storageBucket:"ramdom-f7fbc.firebasestorage.app",messagingSenderId:"1097510242799",appId:"1:1097510242799:web:aec21f49e13c76660e74e0"};
+const app=initializeApp(cfg);
+const db=getDatabase(app);
+window._fb={db,ref,get,update,onValue,ready:true};
+document.dispatchEvent(new Event("fb-ready"));
+</script>
+
+<!-- ══════════════ MAINTENANCE PAGE (RDX CLONE) ══════════════ -->
+<div id="pg-maintenance" class="page">
+  <div class="maint-glow">
+    <div class="maint-gear">
+      <svg width="70" height="70" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 18a4 4 0 0 0-4 4v3.2a25 25 0 0 0-8.1 3.4l-2.3-2.3a4 4 0 0 0-5.6 5.6l2.3 2.3A25 25 0 0 0 28.9 42H25.6a4 4 0 0 0 0 8H29a25 25 0 0 0 3.4 8.1l-2.3 2.3a4 4 0 0 0 5.6 5.6l2.3-2.3A25 25 0 0 0 46 67.1v3.3a4 4 0 0 0 8 0v-3.3a25 25 0 0 0 8.1-3.4l2.3 2.3a4 4 0 0 0 5.6-5.6l-2.3-2.3A25 25 0 0 0 71.1 50h3.3a4 4 0 0 0 0-8h-3.3a25 25 0 0 0-3.4-8.1l2.3-2.3a4 4 0 0 0-5.6-5.6l-2.3 2.3A25 25 0 0 0 54 25.2V22a4 4 0 0 0-4-4Z" fill="url(#gearGrad)" opacity=".9"/>
+        <circle cx="50" cy="46" r="12" fill="none" stroke="url(#gearGrad2)" stroke-width="2.5"/>
+        <defs><linearGradient id="gearGrad" x1="20" y1="20" x2="80" y2="80"><stop stop-color="#00f5ff"/><stop offset="1" stop-color="#7b2fff"/></linearGradient><linearGradient id="gearGrad2" x1="38" y1="34" x2="62" y2="58"><stop stop-color="#ffd700"/><stop offset="1" stop-color="#ff006e"/></linearGradient></defs>
+      </svg>
+    </div>
+    <h1>WE'RE UPGRADING</h1>
+    <div style="width: 80px; height: 2px; background: linear-gradient(90deg, transparent, #00f5ff, transparent); margin: 10px auto;"></div>
+    <p>System maintenance active. Our team is working hard to deploy fresh features & performance boosts. We'll be back stronger.</p>
+    <div class="maint-progress"><div class="maint-progress-bar"></div></div>
+    <div class="maint-social">
+      <a href="https://t.me/RDX_BANNER" target="_blank">📡 CONTACT SUPPORT</a>
+    </div>
+    <div class="maint-footer">© RDX OWNER • SECURE MAINTENANCE MODE</div>
+  </div>
+</div>
+
+<!-- ══════════════ LANDING PAGE ══════════════ -->
+<div id="pg-landing" class="page active">
+  <div id="landing-bg"></div>
+  <div id="landing-overlay"></div>
+  <div id="landing-inner">
+    <div class="sys-badge" id="sys-badge"><span class="pulse-dot"></span>System Online</div>
+
+    <div class="landing-top" id="landing-top">
+      <div class="logo-circle landing-logo">
+        <img src="https://iili.io/BbhTvHb.png" alt="Logo" onerror="this.style.display='none'"/>
+      </div>
+      <div>
+        <h1 class="landing-title">FUSION SERVER</h1>
+        <div class="landing-divider"></div>
+        <p class="landing-sub">Quantum Trading Technology</p>
+      </div>
+    </div>
+
+    <div class="landing-mid" id="landing-mid">
+      <div class="chart-card-landing">
+        <div class="chart-canvas-wrap">
+          <canvas id="canvas-landing"></canvas>
+        </div>
+        <div class="chart-stats">
+          <div class="stat-item"><div class="stat-label">Signal</div><div class="stat-value">ACTIVE</div></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><div class="stat-label">Precision</div><div class="stat-value">99.8%</div></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><div class="stat-label">Latency</div><div class="stat-value">2ms</div></div>
+        </div>
+      </div>
+      <p class="tagline">AI-powered precision with real-time execution</p>
+    </div>
+
+    <div class="landing-bottom" id="landing-bottom">
+      <button class="btn-start" onclick="goTo('login')"><span>START TRADING</span></button>
+      <p class="landing-copy">© 2026 FUSION SERVER | QUANTUM TRADING TECHNOLOGY</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ LOGIN PAGE ══════════════ -->
+<div id="pg-login" class="page">
+  <div class="grid-bg"></div>
+  <div class="orb orb-tl"></div>
+  <div class="orb orb-br"></div>
+  <div class="orb orb-mid"></div>
+  <div class="vlines" id="vlines"></div>
+
+  <div id="login-topbar">
+    <div></div>
+    <button class="menu-btn" onclick="openSidebar('login')">
+      <div class="menu-bar"></div><div class="menu-bar"></div><div class="menu-bar"></div>
+    </button>
+  </div>
+
+  <div id="login-content">
+    <div class="login-header">
+      <div class="logo-circle login-logo"><img src="https://iili.io/BbhTvHb.png" alt="Logo" onerror="this.style.display='none'"/></div>
+      <div style="text-align:center"><h1 class="login-title">FUSION SERVER</h1><div class="login-divider"></div><span class="version-tag">Version 3.3</span></div>
+      <div class="license-badge">Premium Single Device License</div>
+    </div>
+
+    <form class="login-form" onsubmit="doLogin(event)">
+      <div class="field-group">
+        <div class="field-label"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>License Key</div>
+        <div class="input-wrap">
+          <div class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+          <input id="key-input" class="field-input" type="text" placeholder="Enter Your Licence Key" autocomplete="off" spellcheck="false"/>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="field-label"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Device ID</div>
+        <div class="input-wrap">
+          <div class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div class="device-display" id="device-display">—</div>
+        </div>
+      </div>
+      <div class="error-box" id="err-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span class="error-msg" id="err-msg"></span></div>
+      <div class="btn-row">
+        <button type="submit" class="btn-login" id="btn-login"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span id="btn-login-text">LOGIN</span></button>
+        <button type="button" class="btn-reset" onclick="resetForm()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+      </div>
+    </form>
+    <div class="info-card">
+      <div class="info-card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>License Information</div>
+      <p class="info-card-text">Single device license. Device ID registered upon first activation.</p>
+      <div class="info-card-footer">
+        <div class="device-ready"><span class="device-ready-dot"></span>Device Status: Ready</div>
+        <span class="device-id-small" id="device-id-small">—</span>
+      </div>
+    </div>
+    <p class="login-copy">© 2026 FUSION SERVER | QUANTUM TRADING TECHNOLOGY</p>
+  </div>
+</div>
+
+<!-- ══════════════ DASHBOARD PAGE ══════════════ -->
+<div id="pg-dashboard" class="page">
+  <div class="orb orb-tl" style="opacity:.4"></div>
+  <div class="orb orb-br" style="opacity:.4"></div>
+
+  <header id="dash-header">
+    <div class="dash-header-left">
+      <div class="dash-logo-wrap"><img src="https://iili.io/BbhTvHb.png" alt="Logo" onerror="this.style.display='none'"/></div>
+      <div>
+        <div class="dash-brand">FUSION SERVER</div>
+        <div class="dash-status"><span class="dash-status-dot"></span><span class="dash-status-text">Server Nodes Ready</span></div>
+      </div>
+    </div>
+    <button class="dash-menu-btn" onclick="openSidebar('dashboard')">
+      <div class="dash-bar"></div><div class="dash-bar"></div><div class="dash-bar"></div>
+    </button>
+  </header>
+
+  <nav id="dash-nav">
+    <button class="nav-tab active" onclick="switchTab('games',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Games</button>
+    <button class="nav-tab" onclick="switchTab('history',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>History</button>
+    <button class="nav-tab" onclick="switchTab('analytics',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</button>
+    <button class="nav-tab" onclick="switchTab('settings',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+  </nav>
+
+  <main id="dash-main">
+    <div id="tab-games" class="tab-panel active">
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://image2url.com/r2/default/images/1770538182409-884f52c3-a8d4-45c1-9a70-0037abafa4c8.jpg"></div><div class="g-texts-f"><div class="g-title-f">OK WIN</div><div class="g-tag-f">Deep Pattern Sync</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://2okwin6.com/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://2okwin6.com/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://image2url.com/r2/default/images/1770538407894-5b8f04f6-6476-4151-a0ac-d538afc1054c.jpg"></div><div class="g-texts-f"><div class="g-title-f">DM WIN</div><div class="g-tag-f">Fast Recovery</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://www.dmwin.biz/#/register?invitationCode=71215209895', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://www.dmwin.biz/#/register?invitationCode=71215209895', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://image2url.com/r2/default/images/1770538362082-7597276c-1467-4d5f-a65e-6fe83a8ea6a8.jpg"></div><div class="g-texts-f"><div class="g-title-f">91 CLUB</div><div class="g-tag-f">VIP Direct Feed</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://www.aakclub.com/#/register?invitationCode=8622212020242', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://www.aakclub.com/#/register?invitationCode=8622212020242', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://image2url.com/r2/default/images/1770538499860-c11eb11e-daba-4702-a0be-e4429c3088fe.jpg"></div><div class="g-texts-f"><div class="g-title-f">82 LOTTERY</div><div class="g-tag-f">High Accuracy</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://www.82winmm.com/#/register?invitationCode=615141723260', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://www.82winmm.com/#/register?invitationCode=615141723260', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://image2url.com/r2/default/images/1770571204678-09d03ca3-e20d-4dfe-a91e-819afbfbfd15.jpg"></div><div class="g-texts-f"><div class="g-title-f">JALWA GAME</div><div class="g-tag-f">Level 1 Fix</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://www.jalwagameapp6.com/#/register?invitationCode=328852643757', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://www.jalwagameapp6.com/#/register?invitationCode=328852643757', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://image2url.com/r2/default/images/1770538268762-d8d49344-5438-4486-8170-4826772a53d9.jpg"></div><div class="g-texts-f"><div class="g-title-f">TASHAN WIN</div><div class="g-tag-f">Universal Build</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://www.tswinbb.cc/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://www.tswinbb.cc/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/Bbt9j0G.jpg"></div><div class="g-texts-f"><div class="g-title-f">JAI CLUB</div><div class="g-tag-f">RDX Analysis</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://jaiclub09.com/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://jaiclub09.com/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/BbtHI2f.png"></div><div class="g-texts-f"><div class="g-title-f">YAAR WIN</div><div class="g-tag-f">Neural Feed</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://yaarwin.org/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://yaarwin.org/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/BbtHsGn.webp"></div><div class="g-texts-f"><div class="g-title-f">13L</div><div class="g-tag-f">Pattern Bypass</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://13lwin19.com/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://13lwin19.com/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/BbtJoZP.jpg"></div><div class="g-texts-f"><div class="g-title-f">BDG WIN</div><div class="g-tag-f">Server Sync</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://bdgvnn.net/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://bdgvnn.net/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/BbtJ8Pe.webp"></div><div class="g-texts-f"><div class="g-title-f">BIG MUMBAI</div><div class="g-tag-f">Live AI Core</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://www.bigmumbaia.com/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://www.bigmumbaia.com/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/BbtJtiF.jpg"></div><div class="g-texts-f"><div class="g-title-f">TIRANGA GAME</div><div class="g-tag-f">Direct Socket</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://tgdream.pro/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://tgdream.pro/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/BbtdAW7.jpg"></div><div class="g-texts-f"><div class="g-title-f">DAMAN GAME</div><div class="g-tag-f">Hash Decoder</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://damanworld.org/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://damanworld.org/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/Bbt2qhB.jpg"></div><div class="g-texts-f"><div class="g-title-f">GOA GAME</div><div class="g-tag-f">Deep Pattern Sync</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://goaokk.com/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://goaokk.com/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/Bbt2e4e.jpg"></div><div class="g-texts-f"><div class="g-title-f">55 CLUB</div><div class="g-tag-f">Fast Recovery</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://55club.win/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://55club.win/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/Bbt2sG1.png"></div><div class="g-texts-f"><div class="g-title-f">RAJA GAME</div><div class="g-tag-f">VIP Direct Feed</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://www.rajaparty6.com/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://www.rajaparty6.com/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/Bbt2byv.png"></div><div class="g-texts-f"><div class="g-title-f">BHT CLUB</div><div class="g-tag-f">High Accuracy</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://gyindia.com/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://gyindia.com/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/Bbt3AFe.jpg"></div><div class="g-texts-f"><div class="g-title-f">TC LOTTERY</div><div class="g-tag-f">Level 1 Fix</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://www.wwwlottery7.com/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://www.wwwlottery7.com/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/Bbt3PRf.png"></div><div class="g-texts-f"><div class="g-title-f">SIKKIM GAME</div><div class="g-tag-f">Universal Build</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://www.sikkimgg.live/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://www.sikkimgg.live/#/login', 'number')">NUMBER</button></div></div>
+        <div class="game-card-f"><div class="g-top-f"><div class="g-icon-f"><img src="https://iili.io/Bbt3ti7.jpg"></div><div class="g-texts-f"><div class="g-title-f">51 CLUB</div><div class="g-tag-f">RDX Analysis</div></div></div><div class="g-modes-f"><button class="btn-mode-f" onclick="openTimeSelector('https://51game5.com/#/login', 'size')">BIG/SMALL</button><button class="btn-mode-f" onclick="openTimeSelector('https://51game5.com/#/login', 'number')">NUMBER</button></div></div>
+    </div>
+    <div id="tab-history" class="tab-panel">
+      <div class="section-card"><div class="section-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Prediction History</div><div id="historyList"><p style="font-size: 11px; color:#475569; text-align: center; margin-top: 20px;">No History Yet.</p></div></div>
+    </div>
+    <div id="tab-analytics" class="tab-panel">
+      <div class="analytics-grid"><div class="a-card"><div class="a-val" id="win-count">0</div><div class="a-label">Total Wins</div></div><div class="a-card"><div class="a-val" id="loss-count" style="color:#f87171; text-shadow:0 0 10px rgba(248,113,113,0.4);">0</div><div class="a-label">Total Losses</div></div><div class="a-card"><div class="a-val" id="win-rate">0%</div><div class="a-label">Accuracy</div></div><div class="a-card"><div class="a-val" id="total-res-count">0</div><div class="a-label">Results Synced</div></div></div>
+    </div>
+    <div id="tab-settings" class="tab-panel">
+      <div class="section-card">
+        <div class="section-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z"/></svg>License Info</div>
+        <div class="settings-row"><svg class="settings-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z"/></svg><div style="min-width:0"><div class="settings-label">License Key</div><div class="settings-val" id="s-key">—</div></div></div>
+        <div class="settings-row"><svg class="settings-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><div style="min-width:0"><div class="settings-label">Device ID</div><div class="settings-val" id="s-device">—</div></div></div>
+        <div class="settings-row"><svg class="settings-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div style="min-width:0"><div class="settings-label">Expires On</div><div class="settings-val" id="s-exp">—</div></div></div>
+        <div class="settings-row"><svg class="settings-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div style="min-width:0"><div class="settings-label">Days Remaining</div><div class="settings-val" id="s-days">—</div></div></div>
+      </div>
+      
+      <div class="section-card">
+        <div class="section-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>App Preferences</div>
+        <div class="settings-row"><svg class="settings-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><div style="min-width:0"><div class="settings-label">AI Engine Mode</div><div class="settings-val" style="color:#34d399;">ULTRA WINGO AI</div></div></div>
+        <div class="settings-row"><svg class="settings-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><div style="min-width:0"><div class="settings-label">Server Ping</div><div class="settings-val">12ms (Direct Feed)</div></div></div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Support & Help</div>
+        <a href="https://t.me/RDX_BANNER" target="_blank" style="text-decoration:none;">
+          <div class="settings-row" style="cursor:pointer;"><svg class="settings-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg><div style="min-width:0"><div class="settings-label">Contact Owner</div><div class="settings-val" style="color:var(--primary);">@RDX_BANNER</div></div></div>
+        </a>
+        <a href="https://t.me/RDX_BANNER" target="_blank" style="text-decoration:none;">
+          <div class="settings-row" style="cursor:pointer; border-bottom:none;"><svg class="settings-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><div style="min-width:0"><div class="settings-label">Official Channel</div><div class="settings-val" style="color:var(--primary);">Join Updates</div></div></div>
+        </a>
+      </div>
+
+      <button class="logout-row-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </main>
+
+  <div id="game-view"><iframe id="game-iframe" src="about:blank"></iframe></div>
+
+  <!-- ══════════════ TIME SELECTOR MODAL ══════════════ -->
+  <div class="time-overlay" id="time-overlay" onclick="closeTimeSelector()">
+    <div class="time-modal" onclick="event.stopPropagation()">
+      <div class="tm-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="tm-title">SERVER SYNC TIME</div>
+      <div class="tm-sub">Optimize AI Pattern Engine for specific trading timeframe.</div>
+      <div class="tm-btns">
+        <button class="tm-btn" onclick="startGameWithTime('30s')">30 SECONDS</button>
+        <button class="tm-btn outline" onclick="startGameWithTime('1m')">1 MINUTE</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ FLOATING HACK & INJECTOR ══════════════ -->
+<div id="floating-logo" onclick="toggleInj()"><img src="https://iili.io/BbhTvHb.png"></div>
+<div id="injector">
+    <div class="scanning-line" id="scanner-fx"></div>
+    <div class="inj-header"><span class="inj-title">FUSION SERVER</span><div class="inj-logo"><img src="https://iili.io/BbhTvHb.png"></div></div>
+    <div class="inj-period">PERIOD: <span id="p-num">SYNCING...</span></div>
+    <div class="pred-display"><div id="prediction-text"><dotlottie-wc src="https://lottie.host/14839c00-7982-472b-b861-93d566c7f560/OIrg0MpL4G.lottie" style="width:80px;height:80px" autoplay loop></dotlottie-wc></div></div>
+    <div class="inj-btns"><button class="inj-btn-exit" onclick="exitGame()">EXIT</button><button class="inj-btn-hide" onclick="toggleInj()">HIDE</button></div>
+</div>
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<div class="sb-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sb-head">
+    <div><div class="sb-brand">FUSION SERVER</div><div class="sb-brand-sub">Settings &amp; Information</div></div>
+    <button class="sb-close" onclick="closeSidebar()">✕</button>
+  </div>
+  <div class="sb-body">
+    <div>
+      <div class="sb-section-title"><div class="sb-section-bar"></div>System Information</div>
+      <div class="sb-info-box">
+        <div class="sb-info-row"><svg class="sb-info-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><div style="min-width:0"><div class="sb-info-label">Device ID</div><div class="sb-info-val" id="sb-device">—</div></div></div>
+        <div class="sb-info-row"><svg class="sb-info-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z"/></svg><div style="min-width:0"><div class="sb-info-label">License Key</div><div class="sb-info-val" id="sb-key">—</div></div></div>
+        <div class="sb-info-row"><svg class="sb-info-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div style="min-width:0"><div class="sb-info-label">Expires</div><div class="sb-info-val" id="sb-exp">—</div></div></div>
+      </div>
+    </div>
+    
+    <div class="sb-section-title" style="margin-top:16px;"><div class="sb-section-bar"></div>Theme Customization</div>
+    <div class="theme-grid" id="themeGrid"></div>
+
+    <div id="sb-nav" style="display:none; margin-top:20px;">
+      <div class="sb-section-title"><div class="sb-section-bar"></div>Navigation</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="sb-nav-btn active" id="sbn-games" onclick="switchTabSb('games',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Games</button>
+        <button class="sb-nav-btn" id="sbn-history" onclick="switchTabSb('history',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>History</button>
+        <button class="sb-nav-btn" id="sbn-analytics" onclick="switchTabSb('analytics',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</button>
+        <button class="sb-nav-btn" id="sbn-settings" onclick="switchTabSb('settings',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/></svg>Settings</button>
+        <button class="sb-nav-btn" id="sbn-exit" onclick="exitGame(); closeSidebar();" style="display:none; color:#fca5a5; border:1px solid rgba(244,63,94,.25); margin-top:8px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Exit Game</button>
+      </div>
+
+      <div class="sb-section-title" style="margin-top:16px;"><div class="sb-section-bar"></div>Support</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <a href="https://t.me/RDX_BANNER" target="_blank" class="sb-nav-btn" style="text-decoration:none; color:var(--primary); border:1px solid rgba(var(--rgb-primary),.2);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Contact Owner
+        </a>
+      </div>
+    </div>
+    <div id="sb-history-view" style="display:none; margin-top:20px;"><div class="sb-section-title"><div class="sb-section-bar"></div>Live Prediction History</div><div id="sb-history-list" style="display:flex; flex-direction:column; gap:8px;"></div></div>
+  </div>
+  <div class="sb-foot" id="sb-foot" style="display:none"><button class="sb-logout-btn" onclick="doLogout()">Logout</button></div>
+  <div id="sb-login-foot" style="display:none; padding:14px 20px; border-top:1px solid rgba(var(--rgb-primary),.1);">
+    <a href="https://t.me/RDX_BANNER" target="_blank" class="sb-nav-btn" style="justify-content:center; color:var(--primary); border:1px solid rgba(var(--rgb-primary),.3); margin-bottom:10px; text-decoration:none;">Contact Owner</a>
+    <a href="https://t.me/RDX_BANNER" target="_blank" class="sb-nav-btn" style="justify-content:center; color:#060d1a; background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%); border:none; text-decoration:none;">Purchase License Key</a>
+  </div>
+</div>
+
+<script>
+/* ─── REALTIME MAINTENANCE ADMIN LISTENER ─── */
+let isMaintenanceMode = false;
+let previousPage = 'landing';
+let initialBoot = true;
+
+document.addEventListener('fb-ready', () => {
+    const sysRef = window._fb.ref(window._fb.db, 'system_settings/maintenance');
+    window._fb.onValue(sysRef, (snapshot) => {
+        const status = snapshot.val();
+        if (status === true || status === "true") {
+            isMaintenanceMode = true;
+            if(currentPage !== 'maintenance') previousPage = currentPage;
+            goTo('maintenance');
+            initialBoot = false;
+        } else {
+            isMaintenanceMode = false;
+            if(currentPage === 'maintenance') {
+                runNormalAppFlow();
+            } else if(initialBoot) {
+                runNormalAppFlow();
+                initialBoot = false;
+            }
+        }
+    });
+});
+
+/* ─── THEME ENGINE ─── */
+const THEMES=[
+  {id:'',name:'Default Cyan',sw:'linear-gradient(135deg,#22d3ee,#0ea5e9)'},
+  {id:'nexora-red',name:'Nexora Red',sw:'linear-gradient(135deg,#ff2e4d,#c8112d)'},
+  {id:'blue-cyber',name:'Blue Cyber',sw:'linear-gradient(135deg,#1d6cf3,#0a4ec5)'},
+  {id:'purple-galaxy',name:'Purple Galaxy',sw:'linear-gradient(135deg,#a855f7,#7c3aed)'},
+  {id:'green-matrix',name:'Green Matrix',sw:'linear-gradient(135deg,#10b981,#047857)'},
+  {id:'gold-elite',name:'Gold Elite',sw:'linear-gradient(135deg,#d4a017,#a47b04)'},
+  {id:'orange-fire',name:'Orange Fire',sw:'linear-gradient(135deg,#ff7733,#e85a14)'},
+  {id:'pink-neon',name:'Pink Neon',sw:'linear-gradient(135deg,#f062c0,#c63a99)'},
+  {id:'cyan-glass',name:'Cyan Glass',sw:'linear-gradient(135deg,#06b6d4,#0e7490)'},
+  {id:'emerald',name:'Emerald',sw:'linear-gradient(135deg,#1faa7e,#0f7a5a)'},
+  {id:'crimson',name:'Crimson',sw:'linear-gradient(135deg,#b53349,#7a1f30)'},
+  {id:'indigo',name:'Indigo',sw:'linear-gradient(135deg,#6366f1,#4338ca)'},
+  {id:'rose-gold',name:'Rose Gold',sw:'linear-gradient(135deg,#e11d48,#9f1239)'},
+  {id:'teal-ocean',name:'Teal Ocean',sw:'linear-gradient(135deg,#14b8a6,#0f766e)'},
+  {id:'lime-sport',name:'Lime Sport',sw:'linear-gradient(135deg,#84cc16,#4d7c0f)'},
+  {id:'violet-deep',name:'Violet Deep',sw:'linear-gradient(135deg,#8b5cf6,#5b21b6)'},
+  {id:'amber-sun',name:'Amber Sun',sw:'linear-gradient(135deg,#f59e0b,#b45309)'}
+];
+function renderThemes(){
+  const cur=localStorage.getItem('fs_theme')||'';
+  const grid=document.getElementById('themeGrid');
+  if(!grid) return;
+  grid.innerHTML=THEMES.map(t=>`
+    <div class="theme-swatch ${t.id===cur?'selected':''}" style="background:${t.sw};" onclick="setTheme('${t.id}')">
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="swatch-name">${t.name.toUpperCase()}</div>
+    </div>`).join('');
+}
+function setTheme(id){
+  if(id)document.documentElement.setAttribute('data-theme',id);
+  else document.documentElement.removeAttribute('data-theme');
+  localStorage.setItem('fs_theme',id);
+  renderThemes();
+}
+
+
+/* ─── MAIN APP LOGIC ─── */
+const IMG_SMALL = 'https://image2url.com/r2/default/images/1770189526625-c1b6c510-cf81-4589-a305-86430a66146a.png';
+const IMG_BIG = 'https://image2url.com/r2/default/images/1770190123131-24e81887-a75f-4cd8-aa8f-de3b3e9b4468.png';
+
+const NUM_IMAGES = {
+    0: 'https://iili.io/Bm1hiXV.jpg',
+    1: 'https://iili.io/Bm1wZHg.jpg',
+    2: 'https://iili.io/Bm1NOsp.jpg',
+    3: 'https://iili.io/Bm1NQB2.jpg',
+    4: 'https://iili.io/Bm1O0TG.jpg',
+    5: 'https://iili.io/Bm1eqMl.jpg',
+    6: 'https://iili.io/Bm1eXov.jpg',
+    7: 'https://iili.io/Bm1kW79.jpg',
+    8: 'https://iili.io/Bm18qMv.jpg',
+    9: 'https://iili.io/Bm18tRt.jpg'
+};
+
+let activeGameUrl = "", syncInterval = null, inGame = false, currentPredMode = 'size'; 
+let historyData = [];
+let lastP = "";
+
+const AI_CONFIG = {
+  mode: '1m', 
+  apis: {
+    '30s': [
+      'https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?pageSize=200&pageNo=1'
+    ],
+    '1m': [
+      'https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?pageSize=200&pageNo=1'
+    ]
+  }
+};
+
+const AI_STATE = {
+  history: [], predictions: [], seenPeriods: new Set(), currentApiIndex: 0,
+  consecutiveLosses: 0, consecutiveWins: 0, lastPrediction: null
+};
+
+async function fetchData(retries = 2) {
+  const apis = AI_CONFIG.apis[AI_CONFIG.mode];
+  for (let attempt = 0; attempt < retries; attempt++) {
+    const apiUrl = apis[AI_STATE.currentApiIndex % apis.length];
+    try {
+      const res = await fetch(apiUrl, { cache: 'no-store' });
+      const json = await res.json();
+      return json.data.list;
+    } catch(e) {
+      AI_STATE.currentApiIndex++;
+    }
+  }
+  return null;
+}
+
+function processRecord(item) {
+    const issueNumber = item.issueNumber;
+    const resultNum = parseInt(item.number);
+    const isValid = !isNaN(resultNum) && issueNumber;
+    if (!isValid) return null;
+    return { issueNumber, resultNumber: resultNum };
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// PRNG SYNC SYSTEM (Gurantees exact same result for all devices globally)
+// ═══════════════════════════════════════════════════════════════════════════════
+let _seed = 123456789;
+function setSeed(str) {
+    let h = 2166136261;
+    for(let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+    _seed = h >>> 0;
+}
+function seededRandom() {
+    _seed |= 0; _seed = _seed + 0x9e3779b9 | 0;
+    let t = _seed ^ _seed >>> 16; t = Math.imul(t, 0x21f0aaad);
+    t = t ^ t >>> 15; t = Math.imul(t, 0x735a2d97);
+    return ((t = t ^ t >>> 15) >>> 0) / 4294967296;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// ULTRA WINGO AI ENGINE PORT (100% EXACT LOGIC WITH SKIP FILTER)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function bs(n){
+    return n >= 5 ? 'BIG' : 'SMALL';
+}
+
+function runPredictionEngine(nextPeriodStr) {
+    if(nextPeriodStr) setSeed(nextPeriodStr); // Keep PRNG for fallback sync
+    
+    // Fusion stores newest at index 0. We need oldest to newest for the new logic.
+    let sortedHistory = [...AI_STATE.history].sort((a, b) => (BigInt(a.issueNumber) > BigInt(b.issueNumber) ? 1 : -1));
+    let nums = sortedHistory.map(r => r.resultNumber).filter(n => !isNaN(n));
+
+    // Fallback if not enough history (the new logic wants 30)
+    if(nums.length < 30) {
+        let fallbackPred = seededRandom() > 0.5 ? "BIG" : "SMALL";
+        let fallbackNum = fallbackPred === "BIG" ? (seededRandom()>0.5?7:9) : (seededRandom()>0.5?2:4);
+        return { prediction: fallbackPred, number: fallbackNum, conf: 85, skip: false };
+    }
+
+    let score = 0;
+
+    let last10 = nums.slice(-10);
+    let last20 = nums.slice(-20);
+    let last30 = nums.slice(-30);
+    let last50 = nums.slice(-50);
+
+    // ================= TREND ENGINE =================
+    let big10 = last10.filter(x=>x>=5).length;
+    let small10 = 10 - big10;
+    let trendText = 'NEUTRAL';
+
+    if(big10 >= 7){
+        score += 35;
+        trendText = 'STRONG BIG';
+    }
+    else if(small10 >= 7){
+        score -= 35;
+        trendText = 'STRONG SMALL';
+    }
+    else if(big10 > small10){
+        score += 15;
+        trendText = 'BIG SIDE';
+    }
+    else if(small10 > big10){
+        score -= 15;
+        trendText = 'SMALL SIDE';
+    }
+
+    // ================= STREAK ENGINE =================
+    let current = bs(nums[nums.length-1]);
+    let streak = 1;
+
+    for(let i=nums.length-2;i>=0;i--){
+        if(bs(nums[i]) === current){
+            streak++;
+        }else{
+            break;
+        }
+    }
+
+    let reversal = 'NO';
+    if(streak >= 4){
+        reversal = 'HIGH';
+        if(current === 'BIG'){
+            score -= 45;
+        }else{
+            score += 45;
+        }
+    }
+
+    // ================= PRESSURE ENGINE =================
+    let big20 = last20.filter(x=>x>=5).length;
+    let small20 = 20 - big20;
+    let pressureText = 'BALANCED';
+
+    if(big20 >= 15){
+        pressureText = 'BIG OVERLOAD';
+        score -= 35;
+    }
+    if(small20 >= 15){
+        pressureText = 'SMALL OVERLOAD';
+        score += 35;
+    }
+
+    // ================= FIBONACCI ENGINE =================
+    let fib = [1,2,3,5,8,13,21,34,55,89];
+    let fibScore = 0;
+
+    for(let i=0;i<10;i++){
+        let val = last10[last10.length-1-i];
+        if(val >= 5){
+            fibScore += fib[i];
+        }else{
+            fibScore -= fib[i];
+        }
+    }
+    score += fibScore / 5;
+
+    // ================= MOMENTUM ENGINE =================
+    let momentum = 0;
+    for(let i=1;i<last10.length;i++){
+        if(bs(last10[i]) === bs(last10[i-1])){
+            momentum++;
+        }else{
+            momentum--;
+        }
+    }
+    score += momentum * 4;
+
+    // ================= MIRROR ENGINE =================
+    let mirrorText = 'NONE';
+    let seq = last10.map(bs).join('');
+    let recent5 = nums.slice(-5).map(bs);
+
+    if(JSON.stringify(recent5) === JSON.stringify(['SMALL','SMALL','BIG','BIG','BIG'])){
+        score -= 85;
+        mirrorText = 'LOSS PATTERN FIXED';
+    }
+    if(JSON.stringify(recent5) === JSON.stringify(['BIG','BIG','SMALL','SMALL','SMALL'])){
+        score += 85;
+        mirrorText = 'LOSS PATTERN FIXED';
+    }
+    if(JSON.stringify(recent5) === JSON.stringify(['SMALL','BIG','BIG','BIG','BIG'])){
+        score -= 100;
+        mirrorText = 'ANTI BIG TRAP';
+    }
+    if(seq.includes('BIGSMALLBIGSMALL')){
+        mirrorText = 'ALTERNATING';
+        score += 20;
+    }
+    if(seq.includes('SMALLBIGSMALLBIG')){
+        mirrorText = 'ALTERNATING';
+        score -= 20;
+    }
+
+    // ================= MEMORY ENGINE =================
+    let memory = {};
+    for(let i=0;i<nums.length-6;i++){
+        let pat = nums.slice(i,i+5).map(bs).join('');
+        let next = bs(nums[i+5]);
+        if(!memory[pat]){
+            memory[pat] = {BIG:0,SMALL:0};
+        }
+        memory[pat][next]++;
+    }
+
+    let currentPattern = nums.slice(-5).map(bs).join('');
+    let memoryText = 'NONE';
+    if(memory[currentPattern]){
+        if(memory[currentPattern].BIG > memory[currentPattern].SMALL){
+            score += 40;
+            memoryText = 'BIG';
+        }
+        if(memory[currentPattern].SMALL > memory[currentPattern].BIG){
+            score -= 40;
+            memoryText = 'SMALL';
+        }
+    }
+
+    // ================= TRAP ENGINE =================
+    let trapText = 'SAFE';
+    if(streak >= 5){
+        trapText = 'TRAP DETECTED';
+        if(current === 'BIG'){
+            score -= 30;
+        }else{
+            score += 30;
+        }
+    }
+
+    // ================= REVERSAL ENGINE =================
+    let avg = last10.reduce((a,b)=>a+b,0) / 10;
+    if(avg >= 6.5){
+        score -= 20;
+    }
+    if(avg <= 3.5){
+        score += 20;
+    }
+
+    // ================= HEAT ENGINE =================
+    let freq = {
+        0:0,1:0,2:0,3:0,4:0,
+        5:0,6:0,7:0,8:0,9:0
+    };
+    last50.forEach(n=>freq[n]++);
+
+    // ================= CYCLE ENGINE =================
+    let cycleText = 'NORMAL';
+    let last6 = nums.slice(-6).map(bs);
+    if(JSON.stringify(last6) === JSON.stringify(['BIG','BIG','SMALL','SMALL','BIG','BIG'])){
+        cycleText = 'DOUBLE CYCLE';
+        score -= 15;
+    }
+    if(JSON.stringify(last6) === JSON.stringify(['SMALL','SMALL','BIG','BIG','SMALL','SMALL'])){
+        cycleText = 'DOUBLE CYCLE';
+        score += 15;
+    }
+
+    // ================= MASTER PATTERN DATABASE =================
+    const PATTERNS = [
+        {name:'Single Trend',seq:['BIG','SMALL','BIG','SMALL','BIG'],weight:15,next:'SMALL'},
+        {name:'Double Trend',seq:['SMALL','SMALL','BIG','BIG','SMALL','SMALL'],weight:20,next:'BIG'},
+        {name:'Triple Trend',seq:['BIG','BIG','BIG','SMALL','SMALL','SMALL'],weight:-25,next:'BIG'},
+        {name:'Quadra Trend',seq:['SMALL','SMALL','SMALL','SMALL','BIG','BIG','BIG','BIG'],weight:30,next:'SMALL'},
+        {name:'Long Trend',seq:['SMALL','SMALL','SMALL','SMALL','SMALL'],weight:40,next:'BIG'},
+        {name:'Extreme Long BIG',seq:['BIG','BIG','BIG','BIG','BIG','BIG'],weight:-55,next:'SMALL'},
+        {name:'Extreme Long SMALL',seq:['SMALL','SMALL','SMALL','SMALL','SMALL','SMALL'],weight:55,next:'BIG'},
+        {name:'ZigZag',seq:['BIG','SMALL','BIG','SMALL'],weight:18,next:'BIG'},
+        {name:'Reverse ZigZag',seq:['SMALL','BIG','SMALL','BIG'],weight:-18,next:'SMALL'},
+        {name:'Snap Reversal',seq:['BIG','BIG','BIG','BIG','BIG','SMALL'],weight:-50,next:'SMALL'},
+        {name:'Snap Recovery',seq:['SMALL','SMALL','SMALL','SMALL','SMALL','BIG'],weight:50,next:'BIG'},
+        {name:'Trap BIG',seq:['BIG','BIG','SMALL','BIG','SMALL'],weight:-35,next:'SMALL'},
+        {name:'Trap SMALL',seq:['SMALL','SMALL','BIG','SMALL','BIG'],weight:35,next:'BIG'},
+        {name:'Momentum BIG',seq:['BIG','BIG','BIG','SMALL','BIG','BIG'],weight:25,next:'BIG'},
+        {name:'Momentum SMALL',seq:['SMALL','SMALL','SMALL','BIG','SMALL','SMALL'],weight:-25,next:'SMALL'},
+        {name:'Diamond',seq:['BIG','SMALL','SMALL','BIG'],weight:20,next:'SMALL'},
+        {name:'Reverse Diamond',seq:['SMALL','BIG','BIG','SMALL'],weight:-20,next:'BIG'},
+        {name:'Wave BIG',seq:['BIG','BIG','SMALL','SMALL','BIG'],weight:22,next:'BIG'},
+        {name:'Wave SMALL',seq:['SMALL','SMALL','BIG','BIG','SMALL'],weight:-22,next:'SMALL'},
+        {name:'Pressure Reverse',seq:['SMALL','SMALL','SMALL','SMALL','BIG','SMALL'],weight:45,next:'BIG'},
+        {name:'Mega Trap BIG',seq:['BIG','BIG','BIG','SMALL','BIG','BIG','SMALL'],weight:-60,next:'SMALL'},
+        {name:'Mega Trap SMALL',seq:['SMALL','SMALL','SMALL','BIG','SMALL','SMALL','BIG'],weight:60,next:'BIG'}
+    ];
+
+    let detectedPatterns = [];
+    PATTERNS.forEach(p=>{
+        let recent = nums.slice(-p.seq.length).map(bs);
+        if(JSON.stringify(recent) === JSON.stringify(p.seq)){
+            score += p.weight;
+            detectedPatterns.push(p.name);
+            if(p.next === 'BIG'){
+                score += 12;
+            }else{
+                score -= 12;
+            }
+        }
+    });
+
+    // ================= MULTI-LAYER HISTORY ANALYSIS =================
+    let windows = [5,10,15,20,25,30];
+    windows.forEach(w=>{
+        let part = nums.slice(-w);
+        let big = part.filter(x=>x>=5).length;
+        let small = w - big;
+        if(big > small){
+            score += w / 3;
+        }
+        if(small > big){
+            score -= w / 3;
+        }
+    });
+
+    // ================= LOSS FILTER ENGINE =================
+    let last7 = nums.slice(-7).map(bs);
+    let joined = last7.join('');
+    if(joined.includes('BIGBIGBIGBIG')){
+        score -= 30;
+    }
+    if(joined.includes('SMALLSMALLSMALLSMALL')){
+        score += 30;
+    }
+
+    // ================= RANDOM FILTER =================
+    let changes = 0;
+    for(let i=1;i<last10.length;i++){
+        if(bs(last10[i]) !== bs(last10[i-1])){
+            changes++;
+        }
+    }
+    if(changes >= 7){
+        score = score * 0.8;
+    }
+
+    // ================= SKIP FILTER ENGINE =================
+    let skip = false;
+
+    // low confidence
+    if(Math.abs(score) < 25){
+        skip = true;
+    }
+    // too much randomness
+    if(changes >= 8){
+        skip = true;
+    }
+    // no strong pattern detected
+    if(detectedPatterns.length === 0 && Math.abs(score) < 40){
+        skip = true;
+    }
+    // conflicting pressure + trend
+    if(
+        (trendText.includes('BIG') && pressureText === 'BIG OVERLOAD') ||
+        (trendText.includes('SMALL') && pressureText === 'SMALL OVERLOAD')
+    ){
+        skip = true;
+    }
+
+    let prediction = skip ? 'SKIP' : (score >= 0 ? 'BIG' : 'SMALL');
+    let number = 0;
+    let best = -1;
+
+    if(prediction === 'BIG'){
+        for(let i=5;i<=9;i++){
+            if(freq[i] > best){
+                best = freq[i];
+                number = i;
+            }
+        }
+    }else if(prediction === 'SMALL'){
+        for(let i=0;i<=4;i++){
+            if(freq[i] > best){
+                best = freq[i];
+                number = i;
+            }
+        }
+    }
+
+    // ================= FINAL =================
+    let confidence = Math.min(99, Math.abs(Math.floor(score)));
+
+    return {
+        prediction: prediction,
+        number: skip ? "⚠" : number,
+        conf: confidence,
+        skip: skip
+    };
+}
+
+
+/* ─── UI / SYNC FUNCTIONS (KEEPING ORIGINAL FUSION WRAPPERS) ─── */
+function formatPeriod(period) { const s = period.toString(); return s.slice(0,4) + "XXXXXXXXXX" + s.slice(-3); }
+
+let tempUrl = "", tempMode = "";
+function openTimeSelector(url, predMode) {
+    if(isMaintenanceMode) return;
+    tempUrl = url; tempMode = predMode;
+    document.getElementById('time-overlay').classList.add('open');
+}
+
+function closeTimeSelector() {
+    document.getElementById('time-overlay').classList.remove('open');
+}
+
+function startGameWithTime(timeMode) {
+    AI_CONFIG.mode = timeMode;
+    closeTimeSelector();
+    AI_STATE.history = []; AI_STATE.seenPeriods.clear();
+    AI_STATE.consecutiveLosses = 0; AI_STATE.consecutiveWins = 0; AI_STATE.lastPrediction = null;
+    
+    inGame = true; currentPredMode = tempMode; activeGameUrl = tempUrl;
+    document.getElementById('game-iframe').src = activeGameUrl;
+    document.getElementById('dash-nav').style.display = 'none';
+    document.getElementById('dash-main').style.display = 'none';
+    document.getElementById('game-view').style.display = 'block';
+    document.getElementById('floating-logo').style.display = 'block';
+    runPredictionSync(); closeSidebar();
+}
+
+async function runPredictionSync() {
+    if(syncInterval) clearInterval(syncInterval);
+    syncInterval = setInterval(async () => {
+        if(isMaintenanceMode || !inGame) return; 
+        const data = await fetchData(1);
+        if (!data || !data.length) return;
+        let newRecords = 0;
+        let processed = [];
+        for (let item of data) {
+            const rec = processRecord(item);
+            if (!rec) continue;
+            if (!AI_STATE.seenPeriods.has(rec.issueNumber)) {
+                AI_STATE.seenPeriods.add(rec.issueNumber);
+                if (newRecords === 0 && AI_STATE.lastPrediction) {
+                    verifyResult(rec.issueNumber, rec.resultNumber);
+                }
+                AI_STATE.history.unshift(rec);
+                if(AI_STATE.history.length > 200) AI_STATE.history.pop();
+                processed.push(rec);
+                newRecords++;
+            }
+        }
+        if (newRecords > 0) {
+            const nextP = (BigInt(processed[0].issueNumber) + 1n).toString();
+            const result = runPredictionEngine(nextP);
+            if (result) {
+                if (nextP !== lastP) {
+                    lastP = nextP;
+                    AI_STATE.lastPrediction = result.prediction; 
+                    
+                    document.getElementById('p-num').innerText = formatPeriod(nextP);
+                    document.getElementById('scanner-fx').classList.add('scanning-active');
+                    document.getElementById('prediction-text').innerHTML = '<dotlottie-wc src="https://lottie.host/14839c00-7982-472b-b861-93d566c7f560/OIrg0MpL4G.lottie" style="width:80px;height:80px" autoplay loop></dotlottie-wc>';
+                    setTimeout(() => {
+                        document.getElementById('scanner-fx').classList.remove('scanning-active');
+                        document.getElementById('prediction-text').innerHTML = ''; 
+                        
+                        if(result.skip) {
+                            document.getElementById('prediction-text').innerHTML = '<span style="font-size:26px; font-weight:900; color:#f59e0b; letter-spacing:2px;">SKIP</span>';
+                            addToHistory(nextP, "SKIP", "⚠", true);
+                        } else {
+                            let finalDisplay = result.prediction;
+                            if (currentPredMode === 'number') {
+                                let chosenNum = result.number;
+                                finalDisplay = String(chosenNum);
+                                const img = new Image(); img.src = NUM_IMAGES[chosenNum];
+                                img.onload = () => { document.getElementById('prediction-text').appendChild(img); };
+                            } else {
+                                const img = new Image(); img.src = result.prediction === 'SMALL' ? IMG_SMALL : IMG_BIG;
+                                img.onload = () => { document.getElementById('prediction-text').appendChild(img); };
+                            }
+                            addToHistory(nextP, finalDisplay, result.number, false);
+                        }
+                    }, 2800);
+                }
+            }
+        }
+    }, 3000);
+}
+
+function addToHistory(p, pr, num, isSkip) {
+    historyData.unshift({ fullPeriod: p, formattedPeriod: formatPeriod(p), prediction: pr, number: num, status: "Pending", skip: isSkip });
+    if(historyData.length > 50) historyData.pop();
+    renderHistory();
+}
+
+function verifyResult(p, num) {
+    const idx = historyData.findIndex(i => i.fullPeriod === p && i.status === "Pending");
+    if (idx !== -1) {
+        const item = historyData[idx]; 
+        let isWin = false;
+        
+        if (item.skip) {
+            item.status = "SKIP";
+        } else {
+            if (currentPredMode === 'number') { 
+                if (String(num) === String(item.number)) isWin = true; 
+            } else { 
+                if (item.prediction === "BIG" && num >= 5) isWin = true; 
+                else if (item.prediction === "SMALL" && num < 5) isWin = true; 
+            }
+            item.status = isWin ? "WIN" : "LOSS";
+        }
+        updateStats(); renderHistory();
+    }
+}
+
+function updateStats() { 
+    let w=0,l=0; historyData.forEach(i => { if(i.status==='WIN') w++; else if(i.status==='LOSS') l++; }); 
+    document.getElementById('win-count').innerText=w; document.getElementById('loss-count').innerText=l; 
+    document.getElementById('total-res-count').innerText=w+l; document.getElementById('win-rate').innerText=(w+l>0?Math.round(w/(w+l)*100):0)+"%"; 
+}
+
+function renderHistory() { 
+    const list = document.getElementById('historyList'); if(historyData.length === 0) return;
+    list.innerHTML = historyData.map(i => { 
+        let sColor = i.status === 'WIN' ? '#34d399' : (i.status === 'LOSS' ? '#f87171' : (i.status === 'SKIP' ? '#f59e0b' : 'var(--primary)'));
+        return `<div class="signal-row" style="border-left: 3px solid ${sColor}"><div class="signal-left"><div><div class="signal-pair">PERIOD ${i.formattedPeriod}</div><div class="signal-pair-sub">Prediction: ${i.prediction}</div></div></div><div class="signal-right"><span style="font-size: 11px; font-weight: 800; color: ${sColor}">${i.status}</span></div></div>`;
+    }).join(''); 
+    renderSidebarHistory();
+}
+
+function renderSidebarHistory() {
+    const list = document.getElementById('sb-history-list'); if(!list) return;
+    if(historyData.length === 0) { list.innerHTML = '<p style="font-size: 10px; color:#475569; text-align: center;">No History Yet.</p>'; return; }
+    list.innerHTML = historyData.map(i => {
+        let sColor = i.status === 'WIN' ? '#34d399' : (i.status === 'LOSS' ? '#f87171' : (i.status === 'SKIP' ? '#f59e0b' : 'var(--primary)'));
+        return `<div class="sb-info-box" style="border-left: 3px solid ${sColor}; padding:10px;"><div style="display:flex; justify-content:space-between; align-items:center;"><div><div style="font-size:10px; font-weight:800; color:#fff;">PERIOD ${i.formattedPeriod}</div><div style="font-size:9px; color:#94a3b8; margin-top:2px;">Pred: ${i.prediction}</div></div><div style="font-size:10px; font-weight:800; color:${sColor}">${i.status}</div></div></div>`;
+    }).join('');
+}
+
+function exitGame() {
+    inGame = false; if(syncInterval) clearInterval(syncInterval);
+    document.getElementById('game-iframe').src = 'about:blank';
+    document.getElementById('game-view').style.display = 'none';
+    document.getElementById('dash-nav').style.display = 'flex';
+    document.getElementById('dash-main').style.display = 'flex';
+    document.getElementById('floating-logo').style.display = 'none';
+    document.getElementById('injector').classList.remove('active');
+    switchTab('games', document.querySelector('#dash-nav .nav-tab'));
+}
+
+function toggleInj() { 
+    const i = document.getElementById('injector'), f = document.getElementById('floating-logo'); 
+    if(i.classList.contains('active')) { i.classList.remove('active'); f.style.display = 'block'; } 
+    else { f.style.display = 'none'; i.classList.add('active'); } 
+}
+
+class SmoothDrag {
+    constructor(elementId) { this.el = document.getElementById(elementId); this.active = false; this.currentX = 0; this.currentY = 0; this.targetX = 0; this.targetY = 0; this.initialX = 0; this.initialY = 0; this.xOffset = 0; this.yOffset = 0; this.initEvents(); this.animate(); }
+    initEvents() { this.el.addEventListener("touchstart", (e) => this.dragStart(e), {passive:false}); this.el.addEventListener("touchend", () => this.dragEnd(), {passive:false}); this.el.addEventListener("touchmove", (e) => this.drag(e), {passive:false}); }
+    dragStart(e) { if(e.target.closest('button')) return; this.active = true; this.el.classList.add('dragging'); const t = e.touches[0]; this.initialX = t.clientX - this.xOffset; this.initialY = t.clientY - this.yOffset; }
+    dragEnd() { this.active = false; this.el.classList.remove('dragging'); this.initialX = this.currentX; this.initialY = this.currentY; }
+    drag(e) { if (!this.active) return; e.preventDefault(); const t = e.touches[0]; this.targetX = t.clientX - this.initialX; this.targetY = t.clientY - this.initialY; }
+    animate() {
+        if (this.active) { this.currentX = this.targetX; this.currentY = this.targetY; this.xOffset = this.currentX; this.yOffset = this.currentY; }
+        if(this.el.id === 'injector') { const base = this.el.classList.contains('active') ? 'scale(1)' : 'scale(0.5)'; const yAdjust = this.el.classList.contains('active') ? 0 : -20; this.el.style.transform = `translate3d(calc(-50% + ${this.currentX}px), ${this.currentY + yAdjust}px, 0) ${base}`; } 
+        else { this.el.style.transform = `translate3d(${this.currentX}px, ${this.currentY}px, 0)`; }
+        requestAnimationFrame(() => this.animate());
+    }
+}
+window.addEventListener('load', () => { 
+    new SmoothDrag('floating-logo'); new SmoothDrag('injector'); 
+    const curTheme = localStorage.getItem('fs_theme');
+    if(curTheme) document.documentElement.setAttribute('data-theme', curTheme);
+    renderThemes();
+});
+
+function getDeviceId(){
+  let id=localStorage.getItem('_rdx_did');
+  if(!id){ const c='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'; const p=n=>Array.from({length:n},()=>c[Math.floor(Math.random()*c.length)]).join(''); id=`FS-${p(4)}-${p(4)}`; localStorage.setItem('_rdx_did',id); }
+  return id;
+}
+const DID=getDeviceId();
+
+const getKey=()=>localStorage.getItem('_rdx_k');
+const getExp=()=>{const v=localStorage.getItem('_rdx_e');return v?+v:null};
+const saveAuth=(k,e)=>{localStorage.setItem('_rdx_k',k);localStorage.setItem('_rdx_e',String(e))};
+const clearAuth=()=>{localStorage.removeItem('_rdx_k');localStorage.removeItem('_rdx_e')};
+
+let currentPage='landing';
+function goTo(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('pg-'+p).classList.add('active');
+  currentPage=p;
+  if(p==='login'){ setTimeout(()=>document.getElementById('login-content').classList.add('show'),80); buildVlines(); }
+  if(p==='dashboard'){ fillDashData(); }
+}
+
+function buildVlines(){
+  const c=document.getElementById('vlines'); if(c.children.length)return;
+  for(let i=0;i<20;i++){const d=document.createElement('div');d.className='vline';d.style.left=(i/20*100)+'%';c.appendChild(d);}
+  for(let i=0;i<15;i++){const d=document.createElement('div');d.className='hline';d.style.top=(i/15*100)+'%';c.appendChild(d);}
+}
+
+function mountChart(canvas,opts){
+  if(!canvas)return null; const ctx=canvas.getContext('2d'); const CW=opts?.cw||10,G=opts?.g||6,STEP=CW+G,PAD=opts?.p||20; let off=0,lastTs=0,anim=0,candles=[];
+  function resize(){ canvas.width=canvas.offsetWidth*devicePixelRatio; canvas.height=canvas.offsetHeight*devicePixelRatio; ctx.scale(devicePixelRatio,devicePixelRatio); }
+  function gen(){ const W=canvas.offsetWidth,count=Math.ceil((W-PAD*2)/STEP)+4; let price=100;candles=[]; for(let i=0;i<count;i++){ const ch=(Math.random()-.47)*3.5,o=price,c=price+ch; candles.push({x:PAD+i*STEP,o,c,h:Math.max(o,c)+Math.random()*2.5,l:Math.min(o,c)-Math.random()*2.5}); price=c; } }
+  function mm(){let mn=Infinity,mx=-Infinity;candles.forEach(c=>{if(c.l<mn)mn=c.l;if(c.h>mx)mx=c.h});return[mn,mx]}
+  function ty(v,mn,mx,h){return h-PAD-((v-mn)/(mx-mn||1))*(h-PAD*2)}
+  function draw(){
+    const W=canvas.offsetWidth,H=canvas.offsetHeight; ctx.clearRect(0,0,W,H); ctx.strokeStyle='rgba(var(--rgb-primary),.06)';ctx.lineWidth=1;
+    for(let y=PAD;y<H-PAD;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+    for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+    const[mn,mx]=mm(); ctx.save();ctx.translate(-(off%STEP),0);
+    candles.forEach(c=>{
+      const x=c.x,bull=c.c>=c.o, oy=ty(c.o,mn,mx,H),cy=ty(c.c,mn,mx,H),hy=ty(c.h,mn,mx,H),ly=ty(c.l,mn,mx,H);
+      ctx.strokeStyle=bull?'rgba(var(--rgb-primary),.5)':'rgba(129,140,248,.5)';ctx.lineWidth=1.5; ctx.beginPath();ctx.moveTo(x+CW/2,hy);ctx.lineTo(x+CW/2,ly);ctx.stroke();
+      ctx.fillStyle=bull?'#38bdf8':'#818cf8'; ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(x,Math.min(oy,cy),CW,Math.abs(oy-cy)||1.5,2); else ctx.rect(x,Math.min(oy,cy),CW,Math.abs(oy-cy)||1.5); ctx.fill();
+    });
+    ctx.restore();
+    if(candles.length>1){
+      const pts=candles.map(c=>[c.x-(off%STEP)+CW/2,ty((c.o+c.c)/2,mn,mx,H)]); const g=ctx.createLinearGradient(0,0,W,0);
+      g.addColorStop(0,'rgba(var(--rgb-primary),0)');g.addColorStop(.3,'rgba(var(--rgb-primary),.8)');g.addColorStop(1,'rgba(96,165,250,.9)');
+      ctx.strokeStyle=g;ctx.lineWidth=2;ctx.shadowColor='rgba(var(--rgb-primary),.6)';ctx.shadowBlur=8; ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.shadowBlur=0;
+    }
+  }
+  function addCandle(){
+    const last=candles[candles.length-1],price=last?last.c:100, ch=(Math.random()-.47)*3.5,o=price,c=price+ch;
+    for(let i=0; i<candles.length; i++) candles[i].x -= STEP;
+    candles.push({x:last?last.x:PAD,o,c,h:Math.max(o,c)+Math.random()*2.5,l:Math.min(o,c)-Math.random()*2.5}); candles.shift();
+  }
+  function loop(ts){ if(!isMaintenanceMode){ const d=ts-lastTs;lastTs=ts;off+=d*.025; if(off>STEP){off-=STEP;addCandle()} draw(); } anim=requestAnimationFrame(loop); }
+  resize();gen(); anim=requestAnimationFrame(ts=>{lastTs=ts;anim=requestAnimationFrame(loop)}); window.addEventListener('resize',()=>{resize();gen()});
+  return{stop:()=>cancelAnimationFrame(anim)};
+}
+
+let landingChart=null;
+function initLandingChart(){ const c=document.getElementById('canvas-landing'); if(!c||landingChart)return; landingChart=mountChart(c); }
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('sys-badge').classList.add('show'); document.getElementById('landing-top').classList.add('show');
+    document.getElementById('landing-mid').classList.add('show'); document.getElementById('landing-bottom').classList.add('show'); initLandingChart();
+  },100);
+  document.getElementById('device-display').textContent=DID; document.getElementById('device-id-small').textContent=DID;
+});
+
+let activeTab='games';
+function switchTab(tab,btn){
+  activeTab=tab; document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#dash-nav .nav-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active'); if(btn)btn.classList.add('active');
+  document.querySelectorAll('.sb-nav-btn').forEach(b=>b.classList.remove('active')); const sbn=document.getElementById('sbn-'+tab);if(sbn)sbn.classList.add('active');
+}
+function switchTabSb(tab,btn){
+  if(inGame && tab === 'history') { document.getElementById('sb-history-view').style.display = 'block'; renderSidebarHistory(); document.querySelectorAll('.sb-nav-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); return; }
+  const navBtns=document.querySelectorAll('#dash-nav .nav-tab'), tabs=['games','history','analytics','settings'], idx=tabs.indexOf(tab);
+  switchTab(tab,navBtns[idx]||null); closeSidebar();
+}
+
+let sbCtx='login';
+function openSidebar(ctx){
+  sbCtx=ctx; document.getElementById('sb-overlay').classList.add('open'); document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sb-nav').style.display=ctx==='dashboard'?'block':'none'; document.getElementById('sb-foot').style.display=ctx==='dashboard'?'block':'none';
+  const sbLogFoot = document.getElementById('sb-login-foot'); if(sbLogFoot) sbLogFoot.style.display=(ctx==='login')?'block':'none';
+  document.getElementById('sb-history-view').style.display = 'none'; document.getElementById('sbn-exit').style.display = inGame ? 'flex' : 'none';
+  document.querySelectorAll('.sb-nav-btn').forEach(b=>b.classList.remove('active')); const activeBtn = document.getElementById('sbn-' + activeTab); if(activeBtn && !inGame) activeBtn.classList.add('active');
+  const k=getKey()||'—',e=getExp(); document.getElementById('sb-device').textContent=DID; document.getElementById('sb-key').textContent=k; document.getElementById('sb-exp').textContent=e?new Date(e).toLocaleDateString():'—';
+}
+function closeSidebar(){ document.getElementById('sb-overlay').classList.remove('open'); document.getElementById('sidebar').classList.remove('open'); }
+
+async function doLogin(e){
+  e.preventDefault(); const key=document.getElementById('key-input').value.trim().toUpperCase(), errBox=document.getElementById('err-box'), btn=document.getElementById('btn-login');
+  errBox.classList.remove('show'); if(!key){showErr('License key is required.');return}
+  btn.disabled=true; btn.innerHTML='<div class="spinner"></div><span>Verifying...</span>';
+  function showErr(msg){ errBox.classList.add('show'); document.getElementById('err-msg').textContent=msg; btn.disabled=false; btn.innerHTML=`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span id="btn-login-text">LOGIN</span>`; }
+  if(!window._fb?.ready) await new Promise(r=>document.addEventListener('fb-ready',r,{once:true}));
+  try{
+    const snap=await window._fb.get(window._fb.ref(window._fb.db,'license_keys/'+key));
+    if(!snap.exists()){showErr('Invalid license key.');return}
+    const d=snap.val();
+    if(!d.isActive){showErr('This license key has been deactivated.');return}
+    if(Date.now()>d.expiresAt){showErr('This license key has expired.');return}
+    if(d.deviceId&&d.deviceId!==DID){showErr('This key is registered to another device.');return}
+    if(!d.deviceId)await window._fb.update(window._fb.ref(window._fb.db,'license_keys/'+key),{deviceId:DID});
+    saveAuth(key,d.expiresAt); goTo('dashboard');
+  }catch{showErr('Connection error. Please try again.')}
+}
+function resetForm(){ document.getElementById('key-input').value=''; document.getElementById('err-box').classList.remove('show'); }
+
+function fillDashData(){
+  const k=getKey()||'—',e=getExp(), days=e?Math.max(0,Math.ceil((e-Date.now())/86400000)):null, expStr=e?new Date(e).toLocaleDateString('en-IN'):'—';
+  document.getElementById('s-key').textContent=k; document.getElementById('s-device').textContent=DID; document.getElementById('s-exp').textContent=expStr; document.getElementById('s-days').textContent=days!==null?days+' days':'—';
+}
+
+function doLogout(){ clearAuth(); closeSidebar(); document.getElementById('key-input').value=''; goTo('login'); }
+
+async function runNormalAppFlow() {
+  const k=getKey(),e=getExp();
+  if(!k) return;
+  if(!e||Date.now()>e){clearAuth(); goTo('login'); return}
+  if(!window._fb?.ready)await new Promise(r=>document.addEventListener('fb-ready',r,{once:true}));
+  try{
+    const snap=await window._fb.get(window._fb.ref(window._fb.db,'license_keys/'+k));
+    if(snap.exists()&&snap.val().isActive&&Date.now()<=snap.val().expiresAt) goTo('dashboard');
+    else { clearAuth(); goTo('login'); }
+  }catch{ goTo('login'); }
+}
+
+</script>
+</body>
+</html>
